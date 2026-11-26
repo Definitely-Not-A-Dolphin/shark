@@ -1,10 +1,3 @@
-console.log(Deno.args);
-const results = Deno.args[1].matchAll(new RegExp(Deno.args[0]));
+const results = Deno.args[0].matchAll(new RegExp(Deno.args[1], "g"));
 
-if (!results) {
-  console.log();
-} else {
-  for (const result of results) {
-    console.log(result);
-  }
-}
+for (const result of results) console.log(JSON.stringify(result[0]));

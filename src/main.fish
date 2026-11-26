@@ -12,9 +12,8 @@ set -l contents (cat program.shark);
 set -l lines (string split ";" $contents);
 
 for line in $lines
-    echo $line;
-
-    set -l split (string match "let [a-zA-Z_]+ = *" $line);
+    set -l is_let_command (js_regex "$line" "let [a-zA-Z_]+ = .+");
+    echo is_let_command;
 end
 
 rm $var_register;
